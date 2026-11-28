@@ -2318,7 +2318,7 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
 
 /* ---------- Hamotzi on the phone (Figma: "hamotzi phone") ---------- */
 .hamotzi-phone {
-  --phone-page-height: 1974.22; /* 1937 in Figma: 44 under the last pictures */
+  --phone-page-height: 1994.05; /* 1937 in Figma: 44 under the last pictures (and 19.83 more: the challenges text is a line longer) */
   --phone-nav-height: 71;
   --phone-project-color: var(--color-home-orange);
 }
@@ -2348,20 +2348,20 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
 .hamotzi-phone-kan        { --x: 0;  --y: 659.63; --width: 393; --height: 221; }
 .hamotzi-phone-challenges { --x: 25; --y: 927.63; --width: 339; }
 
-.hamotzi-phone-caption-compare { --x: 25; --y: 1167.91; }
-.hamotzi-phone-compare-1 { --x: 0;   --y: 1189.91; --width: 191; --height: 107; }
-.hamotzi-phone-compare-2 { --x: 200; --y: 1189.91; --width: 191; --height: 107; }
-.hamotzi-phone-compare-3 { --x: 0;   --y: 1316.91; --width: 191; --height: 107; }
-.hamotzi-phone-compare-4 { --x: 200; --y: 1316.91; --width: 191; --height: 108; }
+.hamotzi-phone-caption-compare { --x: 25; --y: 1187.74; }
+.hamotzi-phone-compare-1 { --x: 0;   --y: 1209.74; --width: 191; --height: 107; }
+.hamotzi-phone-compare-2 { --x: 200; --y: 1209.74; --width: 191; --height: 107; }
+.hamotzi-phone-compare-3 { --x: 0;   --y: 1336.74; --width: 191; --height: 107; }
+.hamotzi-phone-compare-4 { --x: 200; --y: 1336.74; --width: 191; --height: 108; }
 
-.hamotzi-phone-role { --x: 25; --y: 1471.91; --width: 339; }
+.hamotzi-phone-role { --x: 25; --y: 1491.74; --width: 339; }
 
-.hamotzi-phone-caption-process { --x: 25; --y: 1594.22; }
-.hamotzi-phone-process-camera { --x: 81;  --y: 1624.22; --width: 190; --height: 306; }
-.hamotzi-phone-process-1      { --x: 285; --y: 1624.22; --width: 107; --height: 66; }
-.hamotzi-phone-process-2      { --x: 285; --y: 1700.22; --width: 107; --height: 67; }
-.hamotzi-phone-process-3      { --x: 286; --y: 1777.22; --width: 106; --height: 66; }
-.hamotzi-phone-process-4      { --x: 286; --y: 1854.22; --width: 106; --height: 76; }
+.hamotzi-phone-caption-process { --x: 25; --y: 1614.05; }
+.hamotzi-phone-process-camera { --x: 81;  --y: 1644.05; --width: 190; --height: 306; }
+.hamotzi-phone-process-1      { --x: 285; --y: 1644.05; --width: 107; --height: 66; }
+.hamotzi-phone-process-2      { --x: 285; --y: 1720.05; --width: 107; --height: 67; }
+.hamotzi-phone-process-3      { --x: 286; --y: 1797.05; --width: 106; --height: 66; }
+.hamotzi-phone-process-4      { --x: 286; --y: 1874.05; --width: 106; --height: 76; }
 
 /* "Working on the comparisons" and "some of the process": Carlito Bold 12, all capitals, as in Figma */
 .hamotzi-phone-caption {
