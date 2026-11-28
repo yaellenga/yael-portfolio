@@ -21,7 +21,10 @@
 // When the mouse comes onto the picture, "scroll down" at the bottom of the screen plays its whole wave once
 // (letter-roll.js): the letters go up, the word comes back from below, and then it goes back, without waiting
 // for the mouse to leave the picture.
-// Clicking the picture opens its project's page (the "page" of each picture in the list below).
+// Clicking the picture opens its project's page (the "page" of each picture in the list below), like on the phone:
+// first the project's two halves come in and fill the screen (the left one up from the bottom, the right one
+// down from the top, pushing the first screen out of the way, as the scrolling does), they stay a moment,
+// and then the page opens (sweepToProject, below; how fast: --home-sweep-time and --home-sweep-hold).
 // For people who asked their computer for less motion, the first picture stays still.
 
 (function () {
@@ -57,7 +60,7 @@
     image.addEventListener('mouseenter', () => { isFrozen = true; playScrollDownWave(); });
     image.addEventListener('mouseleave', () => { isFrozen = false; });
     // Clicking it: its project's page
-    image.addEventListener('click', () => { window.location.href = picture.page; });
+    image.addEventListener('click', () => sweepToProject(picture.page));
     return image;
   }));
 
@@ -76,6 +79,72 @@
       scrollDown.forEach((each) => { if (!each.matches(':hover')) each.classList.remove('is-rolling'); });
     }, rollTime + stagger * letters);
   }
+
+  // The project's two halves (its screens in the left and right columns) come in and fill the screen,
+  // pushing the two halves of the first screen away (the left column up, the right one down),
+  // stay together for a moment, and then the project page opens
+  let isSweeping = false;
+  function sweepToProject(page) {
+    if (isSweeping) return;
+    const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lessMotion) { // for people who asked for less motion: just open it
+      try { sessionStorage.setItem('home-came-from', 'picture'); } catch (error) { /* no storage: never mind */ }
+      window.location.href = page;
+      return;
+    }
+    isSweeping = true;
+    isFrozen = true; // the picture stops where it is
+    // Remember that the project was opened from the floating picture: its "More Cool Stuff" brings you back
+    // here, to the first screen (nav-slide.js and split-scroll.js read it)
+    try { sessionStorage.setItem('home-came-from', 'picture'); } catch (error) { /* no storage: never mind */ }
+
+    const seconds = (name) => parseFloat(rootStyle.getPropertyValue(name)) * 1000; // "1.1s" → 1100
+    const height = window.innerHeight;
+    const timing = { duration: seconds('--home-sweep-time'), easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' };
+
+    // A layer over the page, with a copy of the project's screen from each column
+    const layer = document.createElement('div');
+    layer.className = 'home-sweep';
+    layer.setAttribute('aria-hidden', 'true');
+    const halves = [];
+    for (const side of ['left', 'right']) {
+      const half = document.createElement('div');
+      half.className = `home-sweep-half home-sweep-${side}`;
+      const screen = document.querySelector(`.split-${side} .screen[href="${page}"]`);
+      if (screen) {
+        const copy = screen.cloneNode(true);
+        copy.removeAttribute('href');
+        copy.querySelectorAll('img').forEach((image) => { image.loading = 'eager'; }); // show its pictures at once
+        half.appendChild(copy);
+      }
+      layer.appendChild(half);
+      halves.push(half);
+    }
+    document.body.appendChild(layer);
+
+    // The left half comes up from under the screen, and the left column goes up with it;
+    // the right half comes down from above the screen, and the right column goes down with it
+    const [leftHalf, rightHalf] = halves;
+    for (const [column, direction] of [['.split-left', -1], ['.split-right', 1]]) {
+      const element = document.querySelector(column);
+      const now = getComputedStyle(element).transform;
+      const from = now === 'none' ? '' : now;
+      element.animate([{ transform: from || 'none' }, { transform: `translateY(${direction * height}px) ${from}` }], timing);
+    }
+    leftHalf.animate([{ transform: `translateY(${height}px)` }, { transform: 'translateY(0)' }], timing);
+    const last = rightHalf.animate([{ transform: `translateY(${-height}px)` }, { transform: 'translateY(0)' }], timing);
+
+    // Together for a moment, then the project page
+    last.finished.then(() => setTimeout(() => { window.location.href = page; }, seconds('--home-sweep-hold')));
+  }
+
+  // Coming back with the browser's back button, the page may be shown as it was left: take the halves away
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('.home-sweep').forEach((layer) => layer.remove());
+    document.querySelectorAll('.split-column').forEach((column) => column.getAnimations().forEach((animation) => animation.cancel()));
+    isSweeping = false;
+    isFrozen = false;
+  });
 
   let isFrozen = false;            // the mouse is over the picture: it stays where it is
   let current = 0;                 // which picture is showing now

@@ -29,6 +29,14 @@ document.addEventListener('focusin', (event) => {
   window.scrollTo({ top: screensDown * screenHeight });
 });
 
+// Opening a project from its screens (not from the floating picture): remember it, so the project's
+// "More Cool Stuff" brings you back to its screens (nav-slide.js; the floating picture sets "picture")
+for (const screen of document.querySelectorAll('.split-column .screen-link')) {
+  screen.addEventListener('click', () => {
+    try { sessionStorage.setItem('home-came-from', 'split'); } catch (error) { /* no storage: never mind */ }
+  });
+}
+
 // Coming back from a project page ("More stuff"): open the home page at that project's screens,
 // not at the beginning, and a bit further down, so a little of the next project already shows. The project page leaves its name behind (nav-slide.js, "home-return-to");
 // here we find the left screen that links to it and scroll that many screens down.
@@ -39,6 +47,14 @@ document.addEventListener('focusin', (event) => {
     sessionStorage.removeItem('home-return-to'); // only once: a refresh starts at the beginning
   } catch (error) { return; } // the browser doesn't allow storage: just start at the beginning
   if (!projectPage) return;
+
+  // It was opened from the floating picture: back to the first screen, where the picture is (no opening bounce)
+  if (projectPage === 'picture') {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    moveColumns();
+    document.documentElement.dataset.hintFrom = 'none';
+    return;
+  }
 
   const screens = [...leftColumn.children];
   const number = screens.findIndex(screen => screen.getAttribute('href') === projectPage);
