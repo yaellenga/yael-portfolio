@@ -199,6 +199,7 @@
   --project-side-details-gap: 10;      /* between the year, the type, the credits and "next project" */
   --project-side-bottom: 28;           /* the title, text and links at the bottom: their bottom, from the bottom of the window */
   --project-side-min-gap: 30;          /* on short windows: the least space between the details and the title */
+  --side-text-fit-min: 11px;           /* on short windows the running text gets smaller so it fits (side-text-fit.js), but not under this */
   --project-side-title-width: 228;     /* the title at the bottom (breaks into two lines, as in Figma) */
   --project-side-text-width: 317;      /* the text at the bottom, and the row of links under it */
   --project-side-title-gap: 15;        /* between the title and the text */
@@ -1199,6 +1200,8 @@ a:focus-visible .roll-in .roll-letter,
   opacity: 0;
   transition: grid-template-rows var(--text-grow-time) ease-out, opacity var(--text-grow-time) ease-out;
 }
+/* While side-text-fit.js measures: every paragraph open, without the animation */
+.project-side.is-measuring .side-text-more { grid-template-rows: 1fr; opacity: 1; transition: none; }
 .side-text-more.is-shown {
   grid-template-rows: 1fr;   /* open: as tall as its paragraph */
   opacity: 1;
