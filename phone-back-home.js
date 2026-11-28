@@ -5,9 +5,9 @@
 //   - The left half (Cool stuff by, Lets Talk About It, Davar Echad, ...) comes up from the bottom.
 // Each half pushes the page in front of it toward the middle of the screen, where it disappears
 // (like a broom sweeping). When they arrive they make up the whole home screen; a moment later
-// the home page opens.
-// The yellow "more about me" strip goes across both halves, so it isn't cut in two: it comes up from
-// the bottom as one piece, together with the left half (makeAboutStrip).
+// the home page opens. The yellow "more about me" strip is part of the two halves too (its left part comes
+// up with the left half, its right part comes down with the right half).
+// If the home page hasn't been read yet when "More Cool Stuff" is tapped, it waits for it (a moment at most).
 // The home page's look is taken from index.html itself (read once, when this page loads), so it is
 // always the same as the real home page. If it can't be read, just the four squares come in, in two columns.
 // How fast: --phone-sweep-time and --phone-sweep-hold in styles.css (the same as from the home page).
@@ -23,7 +23,7 @@
 
   // The phone part of the home page (.phone-home in index.html), read in the background when this page loads
   let homeCopy = null;
-  fetch('index.html')
+  const homeRead = fetch('index.html')
     .then(answer => answer.text())
     .then(html => {
       const homePage = new DOMParser().parseFromString(html, 'text/html');
@@ -38,17 +38,8 @@
     half.className = `phone-sweep-home-half phone-sweep-home-${side}`;
     const home = document.importNode(homeCopy, true);
     home.setAttribute('aria-hidden', 'true');
-    home.querySelectorAll('.phone-about').forEach(strip => strip.remove()); // the strip comes in whole (makeAboutStrip)
     half.appendChild(home);
     return half;
-  }
-
-  // The yellow strip, whole, in its spot on the home page (across the screen)
-  function makeAboutStrip() {
-    const strip = document.importNode(homeCopy.querySelector('.phone-about'), true);
-    strip.setAttribute('aria-hidden', 'true');
-    strip.removeAttribute('href');
-    return strip;
   }
 
   // If the home page couldn't be read: the home page's squares, column by column, top to bottom: [name, picture, label]
@@ -63,15 +54,23 @@
     ],
   };
 
-  // One column of two squares, one on top of the other (each square 242 high in Figma pixels)
+  // One column of two squares, one on top of the other (each square 242 high in Figma pixels), in their places
+  // on the home page (from 233), and under them its part of the yellow "more about me" strip (from 717, 135 high)
   function makeColumn(side) {
     const column = document.createElement('div');
     column.className = `phone-sweep-column phone-sweep-column-${side}`;
+    const strip = document.createElement('div');
+    strip.className = 'placed box phone-about';
+    strip.style.setProperty('--x', 0);
+    strip.style.setProperty('--width', side === 'left' ? 197 : 196);
+    if (side === 'left') strip.innerHTML = '<span class="phone-tile-label">more about me</span>';
+    else strip.innerHTML = '<img class="phone-about-icon" src="images/phone-tile-about-coffee.svg" alt="">';
+    column.appendChild(strip);
     columns[side].forEach(([name, picture, label], index) => {
       const tile = document.createElement('div');
       tile.className = `placed box phone-tile phone-tile-${name}`;
       tile.style.setProperty('--x', 0);
-      tile.style.setProperty('--y', index * 242);
+      tile.style.setProperty('--y', 233 + index * 242);
       tile.innerHTML = `<img class="phone-tile-picture phone-picture-${name}" src="${picture}" alt="">` +
                        `<span class="phone-tile-label">${label}</span>`;
       column.appendChild(tile);
@@ -129,13 +128,10 @@
     const leftColumn = homeCopy ? makeHomeHalf('left') : makeColumn('left');
     const rightColumn = homeCopy ? makeHomeHalf('right') : makeColumn('right');
     layer.append(top, bottom, leftColumn, rightColumn);
-    const aboutStrip = homeCopy && homeCopy.querySelector('.phone-about') ? makeAboutStrip() : null;
-    if (aboutStrip) layer.append(aboutStrip);
 
-    // Where they stop: the halves of the home page fill the screen (top at 0);
-    // the columns of squares meet with their middle at the middle of the screen
+    // Where they stop: at the top of the screen, where they are on the home page
     const columnHeight = rightColumn.offsetHeight;
-    const meetTop = homeCopy ? 0 : (screenHeight - columnHeight) / 2;
+    const meetTop = 0;
     const distance = meetTop + columnHeight; // how far each one travels (and pushes the page)
 
     const timing = { duration: seconds('--phone-sweep-time'), easing: smooth, fill: 'forwards' };
@@ -144,8 +140,6 @@
     topPage.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${distance}px)` }], timing);
     // The left column: from just under the screen up to the middle; the bottom of the page goes up with it
     leftColumn.animate([{ transform: `translateY(${screenHeight}px)` }, { transform: `translateY(${meetTop}px)` }], timing);
-    // The yellow strip: up from the bottom with the left half, as one piece
-    if (aboutStrip) aboutStrip.animate([{ transform: `translateY(${screenHeight}px)` }, { transform: 'translateY(0)' }], timing);
     const last = bottomPage.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-distance}px)` }], timing);
 
     // Together for a moment, then the home page
@@ -157,7 +151,9 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    sweepHome(homeLink.getAttribute('href'));
+    // Wait for the home page to be read (it usually already is); if it takes too long, go on with the squares
+    const target = homeLink.getAttribute('href');
+    Promise.race([homeRead, new Promise(done => setTimeout(done, 1500))]).then(() => sweepHome(target));
   });
 
   // Coming back with the browser's back button, the page may be shown as it was left: remove the layer

@@ -2042,7 +2042,7 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
 .phone-sweep-column {
   position: absolute;
   top: 0;
-  height: calc(484 * var(--u));
+  height: calc(852 * var(--u));  /* as tall as the home page: the squares from 233, the yellow strip from 717 */
 }
 .phone-sweep-column-left  { left: 0;  width: calc(197 * var(--u)); }
 .phone-sweep-column-right { right: 0; width: calc(196 * var(--u)); }
