@@ -2047,13 +2047,14 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
 .phone-sweep-column-left  { left: 0;  width: calc(197 * var(--u)); }
 .phone-sweep-column-right { right: 0; width: calc(196 * var(--u)); }
 
-/* Going back home (phone-back-home.js): the two halves of the home page itself, each as tall as the screen.
+/* Going back home (phone-back-home.js): the two halves of the home page itself, each as tall as the home page.
    Each half is a window onto a whole copy of the home page: the left one shows its left 197,
    the right one its right 196 (the copy is moved left by 197, so its right part shows). */
 .phone-sweep-home-half {
   position: absolute;
   top: 0;
-  height: 100%;
+  height: calc(852 * var(--u));  /* as tall as the home page (not just the screen), so the yellow strip at its bottom
+                                    is always part of the halves, whatever the height of the screen */
   overflow: hidden;
 }
 .phone-sweep-home-left  { left: 0;  width: calc(197 * var(--u)); }

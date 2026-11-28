@@ -1,6 +1,6 @@
 // Project page on the phone: going back to the home page ("More Cool Stuff").
 // The opposite of opening a project from the home page (phone-home.js): the home page itself comes in,
-// cut in two halves (each as tall as the screen), before the home page opens.
+// cut in two halves (each as tall as the home page), before the home page opens.
 //   - The right half of the home page (Yael Lenga, Hamotzi, trac., ...) comes down from the top.
 //   - The left half (Cool stuff by, Lets Talk About It, Davar Echad, ...) comes up from the bottom.
 // Each half pushes the page in front of it toward the middle of the screen, where it disappears
