@@ -1268,11 +1268,11 @@ a:focus-visible .roll-in .roll-letter,
 /* The paragraphs that open later are a little narrower than the first, as in Figma */
 .hamotzi-page .side-text-more .side-text { width: calc(301 * var(--t)); }
 
-/* The small notes above the stills: like the details under the logo (Carlito Bold 12, all capitals) */
+/* The small notes above the stills: Carlito Bold 14 (like the details under the logo), all capitals */
 .hamotzi-caption {
   font-family: var(--font-label);
   font-weight: 700;
-  font-size: var(--side-text-size);
+  font-size: var(--side-detail-size);
   line-height: 1.24;
   text-transform: uppercase;
   white-space: nowrap;
