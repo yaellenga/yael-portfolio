@@ -104,7 +104,7 @@
   --font-handwriting: "DM Serif Display", serif; /* "Cool stuff by", "Yael Lenga", the links and "scroll down" (was Mynerve, then Alice, Bigshot One, Croissant One) */
   --font-handwriting-style: italic;      /* ...in italics */
   --font-label: "Carlito", sans-serif;
-  --font-condensed: "Fira Sans Condensed", sans-serif; /* the big text on the home page; the running text on the Davar Echad and Lets Talk pages */
+  --font-condensed: "Fira Sans Condensed", sans-serif; /* only the big dates on the process page (the running text and the home page's big text are Carlito now) */
 
   /* Home page scale unit: 1 Figma pixel.
      The page is drawn 1440 wide and always fills the screen width. */
@@ -617,9 +617,9 @@ body {
    Its size, spacing and spot are those of the text in Figma (Fira Sans Condensed Bold, 80).
    Pinned to the bottom of the screen, like "scroll down" under it, so the space between them never changes. */
 .home-intro {
-  --width: 1440; --from-bottom: 296;     /* the top of its box: 668 of 964, as in Figma; as wide as the screen */
-  text-align: center;                   /* each line in the middle of the screen */
-  font-family: var(--font-condensed);
+  --from-bottom: 296;                   /* the top of its box: 668 of 964, as in Figma */
+  text-align: left;                     /* the lines start at the box's left edge */
+  font-family: var(--font-label);       /* Carlito Bold (was Fira Sans Condensed Bold) */
   font-weight: 700;
   font-size: var(--home-intro-size);
   line-height: 1.1;                     /* 66 between the lines */
@@ -629,8 +629,11 @@ body {
   color: var(--color-hero-text);
   pointer-events: none;                 /* the mouse passes through it to the floating picture under it (to freeze or click it) */
 }
-.home-intro-left  { --x: 0; }
-.home-intro-right { --x: -720; }        /* 0 - 720: starts at the left edge of the screen, in the left half */
+/* The box is as wide as its longest line, and its middle is at the middle of the screen */
+.home-intro-left,
+.home-intro-right { width: max-content; transform: translateX(-50%); }
+.home-intro-left  { --x: 720; }         /* the middle of the screen (the right edge of the left half) */
+.home-intro-right { --x: 0; }           /* the middle of the screen (the left edge of the right half) */
 
 /* The texts on the left half of the first screen take the right half's color (and the other way around) */
 .split-left .screen-hero .cool-stuff,
@@ -1154,14 +1157,14 @@ a:focus-visible .roll-in .roll-letter,
   line-height: 1;
 }
 
-/* The running text: Fira Sans Condensed Light, in regular letters (not capitals), on every project page */
+/* The running text: Carlito Regular (was Fira Sans Condensed Light), all capitals, on every project page */
 .side-text {
   margin-top: calc(var(--project-side-title-gap) * var(--s));
-  font-family: var(--font-condensed);
-  font-weight: 300;
+  font-family: var(--font-label);
+  font-weight: 400;
   font-size: var(--side-paragraph-size);
   line-height: 1.24;
-  text-transform: none;
+  text-transform: uppercase;
 }
 
 /* The links under the text, spread across its width (the first at its left edge, the last at its right) */
@@ -2613,7 +2616,7 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
 
 .about-cool-stuff { --x: calc(720 - var(--name-gap-half) - 291.4); --y: 25; --width: 291.4; } /* as on the home page */
 .about-my-name    { --x: calc(720 + var(--name-gap-half)); --y: 25; }
-.about-info       { --x: 745;  --y: 178; --width: 453; }
+.about-info       { --x: 745;  --y: 178; --width: 460; } /* 7 wider than in Figma, so "…Arts and Design." stays on one line */
 .about-reach-out  { --y: 533; }                         /* "reach out:" */
 .about-photos     { --x: 331;  --y: 178; --width: 356; --height: 411; } /* the rectangle in Figma */
 
