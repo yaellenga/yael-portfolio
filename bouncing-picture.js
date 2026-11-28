@@ -1,13 +1,13 @@
 // Home page, first screen: one project picture floats around the screen on its own,
 // like the old DVD logo screen saver. It moves in a straight slanted line, and when it hits an edge
-// of the screen it bounces back, and at that moment it changes to the next picture (2, 3, 4, 5, 2…)
+// of the screen it bounces back, and at that moment it changes to the next picture (1, 2, 3, 4, 5, 1…)
 // and the screen changes to that picture's two colors.
-// Only pictures of projects that have a project page (picture 1, the holiday table, was taken out).
+// Picture 1, the holiday table, has no project page: clicking it opens the 404 page (404.html), straight away.
 //
-// The pictures are in images/tail/ (2.webp … 5.webp). Their sizes and corners are in the list below,
+// The pictures are in images/tail/ (1.webp … 5.webp). Their sizes and corners are in the list below,
 // in Figma pixels (from the Figma frames of each picture's screen).
-// The colors of each picture's screen are in styles.css (--color-hero-2-left … --color-hero-5-right):
-// the main element gets data-hero-picture="2"…"5" (the picture's "colors" number), and the CSS takes the colors from it.
+// The colors of each picture's screen are in styles.css (--color-hero-1-left … --color-hero-5-right):
+// the main element gets data-hero-picture="1"…"5" (the picture's "colors" number), and the CSS takes the colors from it.
 // How fast it moves: --bouncing-picture-speed in styles.css (Figma pixels per second).
 //
 // The screen is split in two halves (two columns), so the picture is in both halves:
@@ -35,6 +35,7 @@
   // The pictures, in order: the file, its size in Figma pixels, its rounded corners, its page,
   // and which colors the screen takes with it (--color-hero-<colors>-left / -right)
   const pictures = [
+    { src: 'images/tail/1.webp', width: 313, height: 318, corners: 0,  page: '404.html',         colors: 1 }, // the holiday table (no project page: the 404 page)
     { src: 'images/tail/2.webp', width: 380, height: 307, corners: 0,  page: 'trac.html',        colors: 2 }, // trac.: the landing page on a computer
     { src: 'images/tail/3.webp', width: 337, height: 275, corners: 0,  page: 'hamotzi.html',     colors: 3 }, // Hamotzi: the knife and the challah
     { src: 'images/tail/4.webp', width: 166, height: 347, corners: 27, page: 'lets-talk.html',   colors: 4 }, // Lets Talk About It: the app on a phone
@@ -86,6 +87,12 @@
   let isSweeping = false;
   function sweepToProject(page) {
     if (isSweeping) return;
+    // A picture without a project (the table): no halves to bring in, just open its page
+    if (!document.querySelector(`.split-left .screen[href="${page}"]`)) {
+      try { sessionStorage.setItem('home-came-from', 'picture'); } catch (error) { /* no storage: never mind */ }
+      window.location.href = page;
+      return;
+    }
     const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (lessMotion) { // for people who asked for less motion: just open it
       try { sessionStorage.setItem('home-came-from', 'picture'); } catch (error) { /* no storage: never mind */ }

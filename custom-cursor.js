@@ -1,4 +1,4 @@
-// Shows a special mouse: over each project screen on the home page, and on the about page.
+// Shows a special mouse: over each project screen on the home page, on the about page, and on the 404 page.
 // A screen gets one by having data-cursor="name" in the HTML.
 // Each name has a picture (listed below) and a size (.cursor-name in styles.css).
 
@@ -8,6 +8,7 @@ const cursorPictures = {
   'hamotzi': 'images/cursor-hamotzi.webp',
   'about': 'images/cursor-about.webp',
   'davar': 'images/cursor-davar.svg',
+  '404': 'images/cursor-404.webp',      // the 404 page: Yael, sad
 };
 
 const projectCursor = document.querySelector('.project-cursor');
