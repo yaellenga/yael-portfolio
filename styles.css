@@ -2624,6 +2624,12 @@ iframe.mockup-video { aspect-ratio: 1920 / 1046; border-left: 0; border-right: 0
   justify-content: space-between;
 }
 .about-links .top-link { margin-left: 0; }
+/* With the space between them measured (about-links.js): from the left, with that fixed space,
+   so a link that opens up on hover moves only the ones to its right */
+.about-links.has-fixed-spaces {
+  justify-content: flex-start;
+  gap: var(--about-link-space);
+}
 
 /* =========================================================
    Process page
