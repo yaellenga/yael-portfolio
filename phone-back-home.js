@@ -6,6 +6,8 @@
 // Each half pushes the page in front of it toward the middle of the screen, where it disappears
 // (like a broom sweeping). When they arrive they make up the whole home screen; a moment later
 // the home page opens.
+// The yellow "more about me" strip goes across both halves, so it isn't cut in two: it comes up from
+// the bottom as one piece, together with the left half (makeAboutStrip).
 // The home page's look is taken from index.html itself (read once, when this page loads), so it is
 // always the same as the real home page. If it can't be read, just the four squares come in, in two columns.
 // How fast: --phone-sweep-time and --phone-sweep-hold in styles.css (the same as from the home page).
@@ -36,8 +38,17 @@
     half.className = `phone-sweep-home-half phone-sweep-home-${side}`;
     const home = document.importNode(homeCopy, true);
     home.setAttribute('aria-hidden', 'true');
+    home.querySelectorAll('.phone-about').forEach(strip => strip.remove()); // the strip comes in whole (makeAboutStrip)
     half.appendChild(home);
     return half;
+  }
+
+  // The yellow strip, whole, in its spot on the home page (across the screen)
+  function makeAboutStrip() {
+    const strip = document.importNode(homeCopy.querySelector('.phone-about'), true);
+    strip.setAttribute('aria-hidden', 'true');
+    strip.removeAttribute('href');
+    return strip;
   }
 
   // If the home page couldn't be read: the home page's squares, column by column, top to bottom: [name, picture, label]
@@ -118,6 +129,8 @@
     const leftColumn = homeCopy ? makeHomeHalf('left') : makeColumn('left');
     const rightColumn = homeCopy ? makeHomeHalf('right') : makeColumn('right');
     layer.append(top, bottom, leftColumn, rightColumn);
+    const aboutStrip = homeCopy && homeCopy.querySelector('.phone-about') ? makeAboutStrip() : null;
+    if (aboutStrip) layer.append(aboutStrip);
 
     // Where they stop: the halves of the home page fill the screen (top at 0);
     // the columns of squares meet with their middle at the middle of the screen
@@ -131,6 +144,8 @@
     topPage.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${distance}px)` }], timing);
     // The left column: from just under the screen up to the middle; the bottom of the page goes up with it
     leftColumn.animate([{ transform: `translateY(${screenHeight}px)` }, { transform: `translateY(${meetTop}px)` }], timing);
+    // The yellow strip: up from the bottom with the left half, as one piece
+    if (aboutStrip) aboutStrip.animate([{ transform: `translateY(${screenHeight}px)` }, { transform: 'translateY(0)' }], timing);
     const last = bottomPage.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-distance}px)` }], timing);
 
     // Together for a moment, then the home page
