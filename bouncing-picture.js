@@ -1,12 +1,13 @@
 // Home page, first screen: one project picture floats around the screen on its own,
 // like the old DVD logo screen saver. It moves in a straight slanted line, and when it hits an edge
-// of the screen it bounces back, and at that moment it changes to the next picture (1, 2, 3, 4, 5, 1…)
+// of the screen it bounces back, and at that moment it changes to the next picture (2, 3, 4, 5, 2…)
 // and the screen changes to that picture's two colors.
+// Only pictures of projects that have a project page (picture 1, the holiday table, was taken out).
 //
-// The pictures are in images/tail/ (1.webp … 5.webp). Their sizes and corners are in the list below,
+// The pictures are in images/tail/ (2.webp … 5.webp). Their sizes and corners are in the list below,
 // in Figma pixels (from the Figma frames of each picture's screen).
-// The colors of each picture's screen are in styles.css (--color-hero-1-left … --color-hero-5-right):
-// the main element gets data-hero-picture="1"…"5", and the CSS takes the colors from it.
+// The colors of each picture's screen are in styles.css (--color-hero-2-left … --color-hero-5-right):
+// the main element gets data-hero-picture="2"…"5" (the picture's "colors" number), and the CSS takes the colors from it.
 // How fast it moves: --bouncing-picture-speed in styles.css (Figma pixels per second).
 //
 // The screen is split in two halves (two columns), so the picture is in both halves:
@@ -28,13 +29,13 @@
   const main = document.querySelector('.split');
   if (layers.length === 0 || !main) return;
 
-  // The pictures, in order: the file, its size in Figma pixels, its rounded corners
+  // The pictures, in order: the file, its size in Figma pixels, its rounded corners, its page,
+  // and which colors the screen takes with it (--color-hero-<colors>-left / -right)
   const pictures = [
-    { src: 'images/tail/1.webp', width: 313, height: 318, corners: 0,  page: 'hamotzi.html' },     // Hamotzi: the holiday table
-    { src: 'images/tail/2.webp', width: 380, height: 307, corners: 0,  page: 'trac.html' },        // trac.: the landing page on a computer
-    { src: 'images/tail/3.webp', width: 337, height: 275, corners: 0,  page: 'hamotzi.html' },     // Hamotzi: the knife and the challah
-    { src: 'images/tail/4.webp', width: 166, height: 347, corners: 27, page: 'lets-talk.html' },   // Lets Talk About It: the app on a phone
-    { src: 'images/tail/5.webp', width: 266, height: 402, corners: 0,  page: 'davar-echad.html' }, // Davar Echad: the newspaper
+    { src: 'images/tail/2.webp', width: 380, height: 307, corners: 0,  page: 'trac.html',        colors: 2 }, // trac.: the landing page on a computer
+    { src: 'images/tail/3.webp', width: 337, height: 275, corners: 0,  page: 'hamotzi.html',     colors: 3 }, // Hamotzi: the knife and the challah
+    { src: 'images/tail/4.webp', width: 166, height: 347, corners: 27, page: 'lets-talk.html',   colors: 4 }, // Lets Talk About It: the app on a phone
+    { src: 'images/tail/5.webp', width: 266, height: 402, corners: 0,  page: 'davar-echad.html', colors: 5 }, // Davar Echad: the newspaper
   ];
 
   const rootStyle = getComputedStyle(document.documentElement);
@@ -91,7 +92,7 @@
   // Show the current picture (in both halves, the others hidden) and its colors
   function showPicture() {
     copies.forEach((half) => half.forEach((image, index) => image.classList.toggle('is-showing', index === current)));
-    main.dataset.heroPicture = current + 1;
+    main.dataset.heroPicture = pictures[current].colors;
   }
 
   // Put the current picture's two copies at its spot (each one relative to its own half)

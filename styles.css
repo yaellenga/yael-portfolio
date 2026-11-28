@@ -35,11 +35,11 @@
 
   /* Home page, the first screen on the computer: the two colors of each floating picture's screen
      (left half / right half; the texts on each half are in the other half's color) */
-  --color-hero-1-left: #812e3c;  --color-hero-1-right: #c4967d;  /* 1 · Hamotzi, the holiday table: wine and tan */
+  --color-hero-1-left: #812e3c;  --color-hero-1-right: #c4967d;  /* 1 · Hamotzi, the holiday table: wine and tan (not on the home page any more; used on the process page) */
   --color-hero-2-left: #5e9aff;  --color-hero-2-right: #fab8f9;  /* 2 · trac., the landing page: blue and pink */
   --color-hero-3-left: #aea1b0;  --color-hero-3-right: #2c322e;  /* 3 · Hamotzi, the knife: lilac grey and near black */
   --color-hero-4-left: #31643a;  --color-hero-4-right: #bcff40;  /* 4 · Lets Talk About It, the app: dark green and lime */
-  --color-hero-5-left: #5ef9e4;  --color-hero-5-right: #fb1a1a;  /* 5 · Davar Echad, the newspaper: aqua and red */
+  --color-hero-5-left: #e3c0ad;  --color-hero-5-right: #fb1a1a;  /* 5 · Davar Echad, the newspaper: sand and red (Figma 509:4986) */
 
   /* trac. colors (each project has its own colors) */
   --color-trac-orange: #fe5808;
